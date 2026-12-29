@@ -193,7 +193,7 @@ function Register() {
 
             <AuthHealthcareIllustration compact />
 
-            <div className="auth-highlights" style={{ marginTop: 14 }}>
+            <div className="auth-highlights auth-highlights-roles">
               <div className="auth-highlight-item">
                 <span className="auth-highlight-icon">
                   <User size={14} />
