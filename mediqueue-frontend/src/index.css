@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --mq-teal: #173f46;
+  --mq-teal-hover: #245b60;
+  --mq-mint: #e8f3f1;
+  --mq-mint-soft: #f0f7f5;
+  --mq-white: #ffffff;
+  --mq-cloud: #f5f7f7;
+  --mq-sage: #72b7a8;
+  --mq-sage-dark: #4c8f83;
+  --mq-amber: #e9b96e;
+  --mq-amber-soft: #fdf4e4;
+  --mq-text-muted: #627473;
+  --mq-text-subtle: #82918e;
+  --mq-border: #e1eae7;
+  --mq-danger: #c2554d;
+  --mq-danger-soft: #fdf0ef;
+  --mq-radius-sm: 10px;
+  --mq-radius-md: 14px;
+  --mq-radius-lg: 20px;
+  --mq-shadow-sm: 0 4px 14px rgba(23, 63, 70, 0.06);
+  --mq-shadow-md: 0 14px 36px rgba(23, 63, 70, 0.1);
+
+  font-family: "Inter", sans-serif;
+  color: var(--mq-teal);
+  background: var(--mq-white);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--mq-white);
+  color: var(--mq-teal);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* High-contrast, accessible native select styling (Windows Chrome & Firefox) */
+select {
+  color-scheme: light;
+  accent-color: #173f46;
+  color: #173f46;
+  background-color: #ffffff;
+}
+
+select option,
+select optgroup {
+  background-color: #ffffff;
+  color: #173f46;
+}
+
+select option:hover,
+select option:focus {
+  background-color: #e8f3f1;
+  color: #173f46;
+}
+
+select option:checked {
+  background: linear-gradient(0deg, #173f46 0%, #173f46 100%);
+  background-color: #173f46;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+select option:disabled {
+  background-color: #f5f7f7;
+  color: #829392;
+}

@@ -1,0 +1,479 @@
+/* ADMIN DASHBOARD SPECIFIC STYLES */
+/* Reuses layout & utility tokens from DashboardLayout.css, PatientDashboard.css, DoctorDashboard.css, and ReceptionistDashboard.css */
+
+.adm-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.adm-charts-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+}
+
+.adm-charts-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* NATIVE BAR CHART */
+.adm-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 190px;
+  padding: 16px 8px 0;
+  border-bottom: 1px solid var(--mq-border);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.adm-bar-col {
+  flex: 1;
+  min-width: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 6px;
+}
+
+.adm-bar-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mq-teal);
+}
+
+.adm-bar-fill {
+  width: min(36px, 80%);
+  border-radius: 9px 9px 3px 3px;
+  background: linear-gradient(180deg, var(--mq-sage) 0%, var(--mq-teal) 100%);
+  min-height: 8px;
+  transition: height 0.35s ease;
+}
+
+.adm-bar-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--mq-text-muted);
+  padding: 6px 0 8px;
+  white-space: nowrap;
+}
+
+/* DONUT CHART */
+.adm-donut-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.adm-donut-svg {
+  width: 152px;
+  height: 152px;
+  flex-shrink: 0;
+}
+
+.adm-donut-legend {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.adm-legend-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mq-text-muted);
+  font-weight: 500;
+}
+
+.adm-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* HORIZONTAL DISTRIBUTION BARS */
+.adm-hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-hbar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.adm-hbar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--mq-teal);
+  font-weight: 600;
+}
+
+.adm-hbar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #e7efec;
+  overflow: hidden;
+}
+
+.adm-hbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mq-sage);
+  transition: width 0.35s ease;
+}
+
+.adm-hbar-fill.teal {
+  background: var(--mq-teal);
+}
+
+.adm-hbar-fill.amber {
+  background: var(--mq-amber);
+}
+
+/* ROLE BADGES */
+.adm-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adm-role-badge.patient {
+  background: #e8f2f7;
+  color: #2f617a;
+}
+
+.adm-role-badge.doctor {
+  background: var(--mq-mint);
+  color: var(--mq-teal);
+}
+
+.adm-role-badge.receptionist {
+  background: var(--mq-amber-soft);
+  color: #8a5c11;
+}
+
+.adm-role-badge.admin {
+  background: var(--mq-teal);
+  color: var(--mq-white);
+}
+
+.adm-acct-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.adm-acct-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mq-sage-dark);
+}
+
+.adm-acct-status.inactive {
+  color: var(--mq-danger);
+}
+
+.adm-acct-status.inactive::before {
+  background: var(--mq-danger);
+}
+
+.adm-row-inactive {
+  background: #fafbfb;
+}
+
+.adm-row-inactive td {
+  color: #7c8b8a;
+}
+
+.rec-dept-card.inactive {
+  border-color: #e4d8d8;
+  background: #fbfcfc;
+}
+
+.rec-dept-card.inactive h4 {
+  color: #5b6d6c;
+}
+
+.adm-status-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* WEEKLY SCHEDULE EDITOR */
+.adm-sched-wrap {
+  border: 1px solid var(--mq-border);
+  border-radius: 14px;
+  background: var(--mq-cloud);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm-sched-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adm-sched-head strong {
+  font-size: 13px;
+  color: var(--mq-teal);
+}
+
+.adm-sched-head p {
+  font-size: 11.5px;
+  color: var(--mq-text-muted);
+  margin-top: 2px;
+}
+
+.adm-sched-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.adm-sched-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--mq-white);
+  border: 1px solid #e4ecea;
+}
+
+.adm-sched-row.active {
+  border-color: #b7d7cf;
+}
+
+.adm-sched-day {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mq-teal);
+  cursor: pointer;
+}
+
+.adm-sched-times {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adm-sched-session {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--mq-text-muted);
+}
+
+.adm-sched-session small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #556a69;
+  min-width: 54px;
+}
+
+.adm-time-input {
+  width: 108px;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+
+.adm-sched-off {
+  font-size: 11.5px;
+  color: #8b9a99;
+  font-style: italic;
+}
+
+/* LIVE SSE CONNECTION INDICATOR */
+.adm-live-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adm-sse-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.adm-sse-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.adm-sse-pill.live {
+  background: var(--mq-mint);
+  border-color: #c2e0d8;
+  color: var(--mq-teal);
+}
+
+.adm-sse-pill.live::before {
+  background: #2b9e7e;
+  box-shadow: 0 0 0 3px rgba(43, 158, 126, 0.22);
+}
+
+.adm-sse-pill.reconnecting {
+  background: var(--mq-amber-soft);
+  border-color: #efd3a1;
+  color: #8a5c11;
+}
+
+.adm-sse-pill.reconnecting::before {
+  background: var(--mq-amber);
+}
+
+.adm-sse-pill.offline {
+  background: #f2f4f4;
+  border-color: #d8dfdf;
+  color: #5f706f;
+}
+
+.adm-sse-pill.offline::before {
+  background: #8c9b9a;
+}
+
+.adm-last-updated {
+  font-size: 11.5px;
+  color: var(--mq-text-muted);
+}
+
+/* MANAGEMENT CARD GRID */
+.adm-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.adm-entity-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--mq-white);
+  border: 1px solid var(--mq-border);
+  box-shadow: var(--mq-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.adm-entity-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.adm-entity-head h4 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--mq-teal);
+}
+
+.adm-entity-head p {
+  font-size: 12px;
+  color: var(--mq-sage-dark);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.adm-entity-meta {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--mq-cloud);
+  border: 1px solid #e7eeec;
+  font-size: 12px;
+  color: var(--mq-text-muted);
+}
+
+.adm-entity-meta strong {
+  color: var(--mq-teal);
+}
+
+.adm-entity-foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1180px) {
+  .adm-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .adm-charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .adm-stats-grid,
+  .adm-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-donut-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

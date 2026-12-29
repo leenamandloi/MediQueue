@@ -1,0 +1,287 @@
+/* RECEPTIONIST DASHBOARD SPECIFIC STYLES */
+/* Reuses layout & utility tokens from DashboardLayout.css, PatientDashboard.css, and DoctorDashboard.css */
+
+.rec-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.rec-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.rec-dept-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--mq-white);
+  border: 1px solid var(--mq-border);
+  box-shadow: var(--mq-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rec-dept-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rec-dept-head h4 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--mq-teal);
+}
+
+.rec-dept-head p {
+  font-size: 11.5px;
+  color: var(--mq-text-muted);
+  margin-top: 2px;
+}
+
+.rec-dept-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.rec-dept-metric {
+  padding: 10px;
+  border-radius: 11px;
+  background: var(--mq-cloud);
+  border: 1px solid #e7eeec;
+}
+
+.rec-dept-metric small {
+  display: block;
+  font-size: 10px;
+  color: var(--mq-text-muted);
+}
+
+.rec-dept-metric strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--mq-teal);
+}
+
+.rec-dept-foot {
+  padding-top: 10px;
+  border-top: 1px solid #edf2f0;
+  font-size: 12px;
+  color: var(--mq-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rec-dept-foot strong {
+  color: var(--mq-teal);
+}
+
+/* QUEUE STATUS PILLS */
+.rec-qstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rec-qstatus.active {
+  background: var(--mq-mint);
+  color: #1f6454;
+}
+
+.rec-qstatus.busy {
+  background: var(--mq-amber-soft);
+  color: #8a5c11;
+}
+
+.rec-qstatus.idle {
+  background: #edf1f0;
+  color: #5b6d6b;
+}
+
+.rec-qstatus.paused {
+  background: var(--mq-danger-soft);
+  color: var(--mq-danger);
+}
+
+/* ACTIVITY TYPE BADGES */
+.rec-activity-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: var(--mq-cloud);
+  border: 1px solid #e6eeec;
+  flex-wrap: wrap;
+}
+
+.rec-activity-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.rec-activity-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--mq-mint);
+  color: var(--mq-teal);
+}
+
+.rec-activity-icon.amber {
+  background: var(--mq-amber-soft);
+  color: #9e6b17;
+}
+
+.rec-activity-icon.danger {
+  background: var(--mq-danger-soft);
+  color: var(--mq-danger);
+}
+
+.rec-activity-text strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--mq-teal);
+}
+
+.rec-activity-text p {
+  font-size: 12px;
+  color: var(--mq-text-muted);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.rec-activity-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mq-text-subtle);
+  white-space: nowrap;
+}
+
+/* PATIENT SEARCH DIRECTORY CARDS */
+.rec-patient-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.rec-patient-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--mq-white);
+  border: 1px solid var(--mq-border);
+  box-shadow: var(--mq-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rec-patient-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rec-patient-id {
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--mq-mint-soft);
+  border: 1px solid #d2e6e0;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--mq-teal);
+  white-space: nowrap;
+}
+
+.rec-patient-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  color: var(--mq-text-muted);
+}
+
+.rec-patient-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* TOKEN CARD GRID */
+.rec-token-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.rec-token-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--mq-white);
+  border: 1px solid var(--mq-border);
+  box-shadow: var(--mq-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rec-token-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rec-token-big {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--mq-teal);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1260px) {
+  .rec-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rec-dept-grid,
+  .rec-token-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .rec-patient-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .rec-stats-grid,
+  .rec-dept-grid,
+  .rec-token-grid {
+    grid-template-columns: 1fr;
+  }
+}
