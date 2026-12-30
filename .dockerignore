@@ -1,0 +1,41 @@
+# Local secrets and environment files (NEVER bake into container image)
+.env
+.env.*
+src/main/resources/application-local.properties
+src/main/resources/application-local.properties.example
+src/main/resources/application-local.yml
+src/main/resources/application-local.yaml
+
+# Frontend project (deployed separately on Vercel)
+mediqueue-frontend/
+
+# Build outputs
+target/
+build/
+
+# Version control
+.git/
+.gitignore
+.github/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# OS, logs, docs, and Docker metadata
+.DS_Store
+*.log
+README.md
+HELP.md
+Dockerfile
+.dockerignore
