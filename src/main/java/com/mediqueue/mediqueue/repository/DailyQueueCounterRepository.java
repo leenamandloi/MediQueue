@@ -1,9 +1,7 @@
 package com.mediqueue.mediqueue.repository;
 
 import com.mediqueue.mediqueue.entity.DailyQueueCounter;
-import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -29,8 +27,16 @@ public interface DailyQueueCounterRepository extends JpaRepository<DailyQueueCou
 			@Param("queueDate") LocalDate queueDate
 	);
 
-	@Lock(LockModeType.PESSIMISTIC_WRITE)
-	@Query("SELECT c FROM DailyQueueCounter c WHERE c.doctor.id = :doctorId AND c.queueDate = :queueDate")
+	@Query(
+			value = """
+					SELECT *
+					FROM daily_queue_counters
+					WHERE doctor_id = :doctorId
+					  AND queue_date = :queueDate
+					FOR UPDATE
+					""",
+			nativeQuery = true
+	)
 	Optional<DailyQueueCounter> findByDoctorIdAndQueueDateForUpdate(
 			@Param("doctorId") Long doctorId,
 			@Param("queueDate") LocalDate queueDate
