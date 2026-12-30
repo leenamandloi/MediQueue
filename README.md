@@ -9,6 +9,43 @@
 
 MediQueue is a full-stack hospital management web app that helps clinics and hospitals manage appointments and waiting queues smoothly. Patients can book appointments online and track their queue position, while doctors, receptionists, and administrators manage daily workflows from dedicated dashboards.
 
+## Live Demo
+
+Live Demo: https://medi-queue-app.vercel.app/
+
+**[Visit MediQueue – Live Demo](https://medi-queue-app.vercel.app/)**
+
+## Demo Login Credentials
+
+Want to explore MediQueue? Use the following demo accounts to access different dashboards. All demo accounts use the same demo password.
+
+**Shared Demo Password:** `Password123`
+
+| Name | Email | Role | Status |
+|---|---|---|---|
+| Dr. Arjun Patel | `arjun.demo@mediqueue.local` | DOCTOR | ACTIVE |
+| Dr. Claire Bennett | `claire.demo@mediqueue.local` | DOCTOR | ACTIVE |
+| Dr. Daniel Okafor | `daniel.demo@mediqueue.local` | DOCTOR | ACTIVE |
+| Dr. Maya Sharma | `doctor@demo.mediqueue.local` | DOCTOR | ACTIVE |
+| Dr. Nina Kowalski | `nina.demo@mediqueue.local` | DOCTOR | ACTIVE |
+| Dr. Rohan Mehta | `rohan.demo@mediqueue.local` | DOCTOR | ACTIVE |
+| Demo Receptionist | `reception@demo.mediqueue.local` | RECEPTIONIST | ACTIVE |
+| Lucas Fernandez | `lucas.desk@demo.mediqueue.local` | RECEPTIONIST | INACTIVE *(reference only)* |
+| Priya Nair | `priya.desk@demo.mediqueue.local` | RECEPTIONIST | ACTIVE |
+| Demo Admin | `admin@demo.mediqueue.local` | ADMIN | ACTIVE |
+
+- Active accounts can be used to explore their respective dashboards.
+- The inactive receptionist account (**Lucas Fernandez**) is listed for reference only and is not a working login.
+- Patients can create their own account using the public registration page.
+- These are fictional demo accounts intended only for project evaluation.
+
+## Dashboard Overview
+
+- **Admin:** Manage hospital departments, doctors, receptionists and system operations.
+- **Doctor:** Manage consultation queues and patient visits.
+- **Receptionist:** Handle walk-in patients and appointment operations.
+- **Patient:** Register, book appointments and track queue tokens.
+
 ## Key Features
 
 - Online appointment booking
