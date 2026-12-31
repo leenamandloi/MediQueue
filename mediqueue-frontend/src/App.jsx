@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "motion/react";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ServerStatusBanner from "./components/ServerStatusBanner";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -39,6 +40,7 @@ function App() {
     <MotionConfig reducedMotion="user">
       <AuthProvider>
         <BrowserRouter>
+        <ServerStatusBanner />
         <Suspense fallback={<DashboardRouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />

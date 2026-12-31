@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { motion } from "motion/react";
 import {
@@ -41,9 +41,16 @@ function Register() {
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSlowSubmit, setIsSlowSubmit] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [registeredUser, setRegisteredUser] = useState(null);
+
+  useEffect(() => {
+    if (!isSubmitting) return undefined;
+    const timer = window.setTimeout(() => setIsSlowSubmit(true), 3500);
+    return () => window.clearTimeout(timer);
+  }, [isSubmitting]);
 
   if (!isLoading && isAuthenticated && user && !registeredUser) {
     return <Navigate to={getDashboardPath(user.role)} replace />;
@@ -129,6 +136,7 @@ function Register() {
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setIsSlowSubmit(false);
     // Public registration creates PATIENT accounts only; role is never sent from the client.
     const result = await register({
       fullName: formData.fullName,
@@ -137,6 +145,7 @@ function Register() {
       password: formData.password,
     });
     setIsSubmitting(false);
+    setIsSlowSubmit(false);
 
     if (!result.ok) {
       if (result.fieldErrors) {
@@ -295,6 +304,13 @@ function Register() {
                 autoComplete="off"
                 noValidate
               >
+                {isSubmitting && isSlowSubmit && (
+                  <div className="auth-alert info" role="status">
+                    <AlertCircle size={17} />
+                    <span>The server is waking up. Please wait...</span>
+                  </div>
+                )}
+
                 {submitError && (
                   <div className="auth-alert error" role="alert">
                     <AlertCircle size={17} />

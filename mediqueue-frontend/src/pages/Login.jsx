@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import {
@@ -28,9 +28,16 @@ function Login() {
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSlowSubmit, setIsSlowSubmit] = useState(false);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [forgotMessage, setForgotMessage] = useState(false);
+
+  useEffect(() => {
+    if (!isSubmitting) return undefined;
+    const timer = window.setTimeout(() => setIsSlowSubmit(true), 3500);
+    return () => window.clearTimeout(timer);
+  }, [isSubmitting]);
 
   if (!isLoading && isAuthenticated && user) {
     return <Navigate to={getDashboardPath(user.role)} replace />;
@@ -61,8 +68,10 @@ function Login() {
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setIsSlowSubmit(false);
     const result = await login(email, password);
     setIsSubmitting(false);
+    setIsSlowSubmit(false);
 
     if (!result.ok) {
       if (result.fieldErrors) {
@@ -165,6 +174,13 @@ function Login() {
           </div>
 
           <form className="auth-form" onSubmit={handleSubmit} autoComplete="off" noValidate>
+            {isSubmitting && isSlowSubmit && (
+              <div className="auth-alert info" role="status">
+                <Info size={17} />
+                <span>The server is waking up. Please wait...</span>
+              </div>
+            )}
+
             {error && (
               <div className="auth-alert error" role="alert">
                 <AlertCircle size={17} />

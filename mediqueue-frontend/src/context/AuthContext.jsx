@@ -66,8 +66,11 @@ export function AuthProvider({ children }) {
       setToken(activeToken);
       setUser(validatedUser);
       return validatedUser;
-    } catch {
-      clearAuthState();
+    } catch (error) {
+      const status = error?.response?.status;
+      if (status === 401 || status === 403) {
+        clearAuthState();
+      }
       return null;
     }
   }, [clearAuthState]);
